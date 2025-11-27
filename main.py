@@ -1,4 +1,5 @@
 #### Fonctions secondaires
+"""Module Syracuse"""
 
 
 # imports
@@ -6,6 +7,7 @@ from plotly.graph_objects import Scatter, Figure
 
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
+    """Trace la suite"""
     title = "Syracuse" + " (n = " + str(lsyr[0]) + " )"
     fig = Figure({  'layout':   { 'title': {'text': title},
                                 'xaxis': {'title': {'text':"x"}},
@@ -14,27 +16,25 @@ def syr_plot(lsyr):
                 }
     )
 
-    x = [ i for i in range(len(lsyr)) ]
+    x = list(range(len(lsyr)))
     t = Scatter(x=x, y=lsyr, mode="lines+markers", marker_color = "blue")
     fig.add_trace(t)
     fig.show()
     # fig.write_html('fig.html', include_plotlyjs='cdn')
-    return None
+
 #######################
-
 def syracuse_l(n):
-    """retourne la suite de Syracuse de source n
-
-    Args:
-        n (int): la source de la suite
-
-    Returns:
-        list: la suite de Syracuse de source n
-    """
-
-    # votre code ici 
-    l = [ ]
+    """Calcule Syracuse"""
+    l=[n]
+    while n!= 1:
+        if n%2 == 0:
+            n = n//2
+        if n%2 == 1:
+            n=3*n+1
+        l.append(n)
     return l
+
+
 
 def temps_de_vol(l):
     """Retourne le temps de vol d'une suite de Syracuse
@@ -45,10 +45,10 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
     # votre code ici
 
     n = 0
+    n = len(l)-1
     return n
 
 def temps_de_vol_en_altitude(l):
@@ -64,6 +64,9 @@ def temps_de_vol_en_altitude(l):
     # votre code ici
 
     n = 0
+    for val in l:
+        if val>3:
+            n+= 1
     return n
 
 
@@ -76,18 +79,15 @@ def altitude_maximale(l):
     Returns:
         int: l'altitude maximale
     """
-    
     # votre code ici
-    
     n = 0
+    n = max(l)
     return n
 
 
 #### Fonction principale
-
-
 def main():
-
+    """Programme principal"""
     # vos appels à la fonction secondaire ici
     lsyr = syracuse_l(15)
     syr_plot(lsyr)
